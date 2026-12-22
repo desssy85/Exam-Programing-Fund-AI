@@ -128,6 +128,32 @@ input:focus {
   padding-left: 30px;
 }
 
+.input-flag {
+  position: relative;
+}
+
+.input-flag select {
+  padding-left: 40px;
+}
+
+.flag-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flag-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Results */
 .content {
   display: flex;
