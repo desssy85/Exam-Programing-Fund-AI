@@ -378,7 +378,7 @@ input:focus {
 
 input[type="range"] {
   width: 100%;
-  accent-color: #e03131;
+  accent-color: #e6ebf2;
   cursor: pointer;
 }
 
