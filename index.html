@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1 class="logo">
+        <span class="logo-icon">&#9660;</span>
+        <span><strong>Lead</strong>Predictor</span>
+      </h1>
+
+      <div class="panel">
+        <div class="field">
+          <label for="language" data-i18n="language">Language</label>
+          <select id="language">
+            <option value="en">&#127482;&#127480; English</option>
+            <option value="bg">&#127463;&#127468; Български</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="currency" data-i18n="currency">Currency</label>
+          <select id="currency">
+            <option value="USD" data-symbol="$">$ US Dollar</option>
+            <option value="EUR" data-symbol="€">€ Euro</option>
+            <option value="BGN" data-symbol="лв">лв Bulgarian Lev</option>
+            <option value="GBP" data-symbol="£">£ British Pound</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="campaignStart" data-i18n="campaignStart">Campaign Start</label>
+          <input type="date" id="campaignStart" value="2026-05-08">
+        </div>
+
+        <div class="field">
+          <label for="campaignEnd" data-i18n="campaignEnd">Campaign End</label>
+          <input type="date" id="campaignEnd" value="2026-11-04">
+        </div>
+
+        <div class="field">
+          <label for="totalRevenue" data-i18n="totalRevenue">Total Revenue</label>
+          <div class="input-money">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="totalRevenue" min="0" step="100" value="10000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="avgOrderValue" data-i18n="avgOrderValue">Avg. Order Value</label>
+          <div class="input-money">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="avgOrderValue" min="1" step="10" value="1000">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="panel results">
+        <div class="chart">
+          <span class="axis-label" data-i18n="months">Months</span>
+          <div class="chart-area">
+            <div id="chartGrid" class="chart-grid"></div>
+            <div id="chartRows" class="chart-rows"></div>
+          </div>
+          <div id="chartAxis" class="chart-axis"></div>
+          <div id="tooltip" class="tooltip hidden"></div>
+        </div>
+
+        <div class="cards">
+          <div class="card card-prospects">
+            <div class="card-head">
+              <span class="card-title"><span class="card-icon">&#128188;</span><span data-i18n="prospects">Prospects</span></span>
+              <span class="card-percent" id="prospectsPercent">100%</span>
+            </div>
+            <div class="card-value" id="prospectsValue">0</div>
+            <div class="progress"><div class="progress-bar" id="prospectsBar"></div></div>
+          </div>
+
+          <div class="card card-leads">
+            <div class="card-head">
+              <span class="card-title"><span class="card-icon">&#128100;</span><span data-i18n="leads">Leads</span></span>
+              <span class="card-percent" id="leadsPercent">0%</span>
+            </div>
+            <div class="card-value" id="leadsValue">0</div>
+            <div class="progress"><div class="progress-bar" id="leadsBar"></div></div>
+          </div>
+
+          <div class="card card-customers">
+            <div class="card-head">
+              <span class="card-title"><span class="card-icon">&#127942;</span><span data-i18n="customers">Customers</span></span>
+              <span class="card-percent" id="customersPercent">0%</span>
+            </div>
+            <div class="card-value" id="customersValue">0</div>
+            <div class="progress"><div class="progress-bar" id="customersBar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel rates">
+        <div class="slider-field">
+          <label for="leadRate" data-i18n="leadRate">Lead Response Rate</label>
+          <input type="range" id="leadRate" min="1" max="100" step="1" value="40">
+          <span class="slider-value" id="leadRateValue">40.00%</span>
+        </div>
+
+        <div class="slider-field">
+          <label for="prospectRate" data-i18n="prospectRate">Prospect Response Rate</label>
+          <input type="range" id="prospectRate" min="1" max="100" step="1" value="20">
+          <span class="slider-value" id="prospectRateValue">20.00%</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

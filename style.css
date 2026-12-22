@@ -1,0 +1,342 @@
+:root {
+  --bg: #1b2230;
+  --panel: #232c3b;
+  --panel-border: #2f3a4c;
+  --input-bg: #1e2634;
+  --text: #e6ebf2;
+  --muted: #a7b1c2;
+  --bar-prospects: #5b6a80;
+  --bar-leads: #8e9bae;
+  --bar-customers: #c3cad6;
+  --card-prospects: #4f5c70;
+  --card-leads: #7a8699;
+  --card-customers: #b4bccb;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* Sidebar */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 20px;
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.logo strong {
+  font-weight: 800;
+}
+
+.logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--card-leads);
+  color: var(--panel);
+  font-size: 1.1rem;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+select,
+input[type="date"],
+input[type="number"] {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+select:focus,
+input:focus {
+  outline: 2px solid var(--card-leads);
+  outline-offset: 1px;
+}
+
+.input-money {
+  position: relative;
+}
+
+.input-money .currency-symbol {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.input-money input {
+  padding-left: 30px;
+}
+
+/* Results */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 20px;
+}
+
+.chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  grid-template-rows: 1fr auto;
+  padding: 10px 0;
+}
+
+.axis-label {
+  grid-row: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.chart-area {
+  position: relative;
+  grid-column: 2;
+  min-height: 300px;
+}
+
+.chart-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.chart-grid span {
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.chart-rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+}
+
+.row-label {
+  width: 10px;
+  text-align: right;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.row-bars {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  cursor: pointer;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  transition: width 0.3s ease;
+}
+
+.bar-prospects { background: var(--bar-prospects); }
+.bar-leads { background: var(--bar-leads); }
+.bar-customers { background: var(--bar-customers); }
+
+.chart-axis {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-left: 16px;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  background: #3c4859;
+  border: 1px solid #55637a;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(10px, -50%);
+}
+
+.tooltip.hidden {
+  display: none;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  color: #fff;
+}
+
+.card-prospects { background: var(--card-prospects); }
+.card-leads { background: var(--card-leads); }
+.card-customers { background: var(--card-customers); color: #1b2230; }
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-icon {
+  font-size: 0.95rem;
+}
+
+.card-percent {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.card-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 4px 0 8px;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+.card-customers .progress {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Sliders */
+.rates {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.slider-field label {
+  margin-bottom: 10px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #e6ebf2;
+  cursor: pointer;
+}
+
+.slider-value {
+  display: block;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .results {
+    grid-template-columns: 1fr;
+  }
+}
