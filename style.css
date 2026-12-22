@@ -216,10 +216,23 @@ input:focus {
 }
 
 .chart-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 48px;
+  flex: 1;
+  min-height: 52px;
+}
+
+.chart-row::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
 }
 
 .row-label {
@@ -232,7 +245,7 @@ input:focus {
 .row-bars {
   position: relative;
   flex: 1;
-  height: 100%;
+  height: 42px;
   cursor: pointer;
 }
 
