@@ -280,7 +280,19 @@ input:focus {
 }
 
 .card-icon {
-  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.card-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
 }
 
 .card-percent {
