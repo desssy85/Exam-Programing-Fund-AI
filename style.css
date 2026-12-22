@@ -48,13 +48,16 @@ body {
   align-items: center;
   gap: 10px;
   margin: 4px 0 20px;
-  font-size: 1.9rem;
-  font-weight: 400;
-  letter-spacing: -0.5px;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: -0.8px;
+  color: var(--text);
 }
 
 .logo strong {
-  font-weight: 800;
+  font-weight: 600;
+  color: #8e9bae;
 }
 
 .logo-icon {
@@ -64,13 +67,13 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: var(--card-prospects);
+  background: var(--card-customers);
 }
 
 .logo-icon svg {
   width: 22px;
   height: 22px;
-  fill: var(--text);
+  fill: var(--bg);
 }
 
 .field {
