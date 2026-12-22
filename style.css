@@ -166,13 +166,16 @@ input:focus {
 
 .chart-grid {
   position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: space-between;
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  right: 0;
   pointer-events: none;
 }
 
 .chart-grid span {
+  position: absolute;
+  top: 0;
   width: 1px;
   height: 100%;
   background: rgba(255, 255, 255, 0.06);
@@ -222,12 +225,23 @@ input:focus {
 
 .chart-axis {
   grid-column: 2;
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 16px;
   margin-top: 6px;
-  padding-left: 16px;
+  margin-left: 16px;
   font-size: 0.62rem;
   color: var(--muted);
+}
+
+.chart-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.chart-axis span:first-child {
+  transform: none;
 }
 
 .tooltip {
