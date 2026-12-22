@@ -316,7 +316,7 @@ input:focus {
 
 .card-prospects { background: var(--card-prospects); }
 .card-leads { background: var(--card-leads); }
-.card-customers { background: var(--card-customers); color: #1b2230; }
+.card-customers { background: var(--card-customers); }
 
 .card-head {
   display: flex;
@@ -372,10 +372,6 @@ input:focus {
   border-radius: 999px;
   background: #fff;
   transition: width 0.3s ease;
-}
-
-.card-customers .progress {
-  background: rgba(0, 0, 0, 0.15);
 }
 
 /* Sliders */
