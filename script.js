@@ -101,7 +101,7 @@ function percent(part, whole) {
 }
 
 function niceStep(max) {
-  const raw = max / 6;
+  const raw = max / 7;
   const magnitude = 10 ** Math.floor(Math.log10(raw || 1));
   const candidates = [1, 2, 5, 10].map((m) => m * magnitude);
   return candidates.find((c) => c >= raw) || candidates[candidates.length - 1];
@@ -123,16 +123,21 @@ function renderCards(result) {
 
 function renderChart(result, months) {
   const step = niceStep(result.prospects);
-  const axisMax = Math.max(step, Math.ceil(result.prospects / step) * step);
-  const ticks = axisMax / step;
+  // The scale ends at the real prospect total; ticks are placed at multiples of the step
+  const axisMax = Math.max(result.prospects, step);
+  const ticks = Math.floor(axisMax / step);
 
   els.chartGrid.innerHTML = '';
   els.chartAxis.innerHTML = '';
   for (let i = 0; i <= ticks; i++) {
+    const position = `${((i * step) / axisMax) * 100}%`;
+
     const line = document.createElement('span');
+    line.style.left = position;
     els.chartGrid.appendChild(line);
 
     const tick = document.createElement('span');
+    tick.style.left = position;
     tick.textContent = `${i * step} ${t('people')}`;
     els.chartAxis.appendChild(tick);
   }
