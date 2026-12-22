@@ -33,8 +33,32 @@ const translations = {
   },
 };
 
+const flags = {
+  en: `<svg viewBox="0 0 60 42" aria-hidden="true">
+    <rect width="60" height="42" fill="#b22234"/>
+    <g fill="#fff">
+      <rect y="3.2" width="60" height="3.2"/><rect y="9.7" width="60" height="3.2"/>
+      <rect y="16.2" width="60" height="3.2"/><rect y="22.6" width="60" height="3.2"/>
+      <rect y="29.1" width="60" height="3.2"/><rect y="35.6" width="60" height="3.2"/>
+    </g>
+    <rect width="24" height="22.6" fill="#3c3b6e"/>
+    <g fill="#fff">
+      <circle cx="4" cy="4" r="1.3"/><circle cx="10" cy="4" r="1.3"/><circle cx="16" cy="4" r="1.3"/><circle cx="22" cy="4" r="1.3"/>
+      <circle cx="7" cy="8.5" r="1.3"/><circle cx="13" cy="8.5" r="1.3"/><circle cx="19" cy="8.5" r="1.3"/>
+      <circle cx="4" cy="13" r="1.3"/><circle cx="10" cy="13" r="1.3"/><circle cx="16" cy="13" r="1.3"/><circle cx="22" cy="13" r="1.3"/>
+      <circle cx="7" cy="17.5" r="1.3"/><circle cx="13" cy="17.5" r="1.3"/><circle cx="19" cy="17.5" r="1.3"/>
+    </g>
+  </svg>`,
+  bg: `<svg viewBox="0 0 60 42" aria-hidden="true">
+    <rect width="60" height="14" fill="#fff"/>
+    <rect y="14" width="60" height="14" fill="#00966e"/>
+    <rect y="28" width="60" height="14" fill="#d62612"/>
+  </svg>`,
+};
+
 const els = {
   language: document.getElementById('language'),
+  languageFlag: document.getElementById('languageFlag'),
   currency: document.getElementById('currency'),
   campaignStart: document.getElementById('campaignStart'),
   campaignEnd: document.getElementById('campaignEnd'),
@@ -198,6 +222,7 @@ function hideTooltip() {
 
 function applyLanguage() {
   document.documentElement.lang = els.language.value;
+  els.languageFlag.innerHTML = flags[els.language.value];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
