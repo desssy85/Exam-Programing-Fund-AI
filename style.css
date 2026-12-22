@@ -64,9 +64,13 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: var(--card-leads);
-  color: var(--panel);
-  font-size: 1.1rem;
+  background: var(--card-prospects);
+}
+
+.logo-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--text);
 }
 
 .field {
